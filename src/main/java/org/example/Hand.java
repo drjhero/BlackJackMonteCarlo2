@@ -6,7 +6,7 @@ import java.util.List;
 public class Hand {
     private final List<Deck.Card> cards;
     private int bet;
-    private boolean finished; // Hand cannot be played anymore, e.g., it doubled already
+    private boolean finished;
 
     public Hand() {
         cards = new ArrayList<>();
@@ -32,7 +32,7 @@ public class Hand {
     }
 
     public boolean isFinished() {
-        return isFinished();
+        return finished;
     }
 
     public void finish() {
@@ -40,10 +40,15 @@ public class Hand {
     }
 
     public Hand split() {
+        // Assert there are only 2 cards?
         Deck.Card card = cards.removeLast();
         Hand newHand = new Hand();
         newHand.addCard(card);
-        newHand.placeBet(this.bet); // NOt sure I like accounting this here
+        newHand.placeBet(this.bet);
         return newHand;
+    }
+
+    public int getBet() {
+        return bet;
     }
 }
