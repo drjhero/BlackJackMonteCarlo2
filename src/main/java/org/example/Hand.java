@@ -51,4 +51,16 @@ public class Hand {
     public int getBet() {
         return bet;
     }
+
+    public String toString() {
+        String handString = "{";
+        for (int i = 0; i < cards.size(); i++) {
+            handString += cards.get(i);
+            if (i < cards.size() - 1) {
+                handString += ",";
+            }
+        }
+        handString += "}";
+        return handString;
+    }
 }
