@@ -1,16 +1,35 @@
 package org.example;
 
-import com.google.common.collect.ImmutableList;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class Deck {
 
     private List<Card> cards;
+
+    Deck(int copies) {
+        shuffleDeck(copies);
+    }
+
+    public int remainingCards() {
+        return cards.size();
+    }
+
+    public Card dealCard() {
+        return cards.removeFirst();
+    }
+
+    public void shuffleDeck(int copies) {
+        cards = new ArrayList<>();
+        for (int i = 0; i < copies; i++) {
+            List<Card> allCards = Arrays.stream(Card.values()).toList();
+            cards.addAll(allCards);
+        }
+        Collections.shuffle(cards);
+    }
 
     public enum Suit {
         CLUBS,
@@ -80,26 +99,5 @@ public class Deck {
             this.suit = suit;
             this.value = value;
         }
-    }
-
-    Deck(int copies) {
-        shuffleDeck(copies);
-    }
-
-    public int remainingCards() {
-        return cards.size();
-    }
-
-    public Card dealCard() {
-        return cards.removeFirst();
-    }
-
-    public void shuffleDeck(int copies) {
-        cards = new ArrayList<>();
-        for (int i = 0; i < copies; i++) {
-            List<Card> allCards = Arrays.stream(Card.values()).toList();
-            cards.addAll(allCards);
-        }
-        Collections.shuffle(cards);
     }
 }
